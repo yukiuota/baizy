@@ -1,6 +1,6 @@
 <?php if ( !defined( 'ABSPATH' ) ) exit;
 
-require_once get_template_directory() . '/app/controllers/news_controller.php';
+require_once get_template_directory() . '/app/controllers/sample_controller.php';
 ?>
 
 <?php while ( have_posts() ) : the_post(); ?>
