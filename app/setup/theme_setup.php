@@ -13,6 +13,8 @@ class ThemeSetup {
 	public function __construct() {
 		add_action( 'after_setup_theme', array( $this, 'setup_theme' ) );
 		add_filter( 'body_class', array( $this, 'add_slug_to_body_class' ) );
+		// WordPress 7.2 のランダム表示（/random/・?random）を使わない。リライトルール・リダイレクトともに止まる
+		add_filter( 'wp_enable_random_content_redirect', '__return_false' );
 	}
 
 	public function setup_theme(): void {
