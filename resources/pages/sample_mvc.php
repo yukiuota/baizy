@@ -20,7 +20,7 @@ $hero       = $args['hero'] ?? array();
 $faq_items  = $args['faq_items'] ?? array();
 ?>
 
-<main class="sample-mvc">
+<main id="main" class="sample-mvc">
 
 	<?php // パターン1: シンプルな値の出力 ?>
 	<?php if ( $catch_copy ) : ?>

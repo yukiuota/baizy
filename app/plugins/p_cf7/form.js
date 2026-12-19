@@ -12,14 +12,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // 表示の切り替えは CSS 側で .is-confirm を見て行う
   const isConfirmVisible = () => form.classList.contains("is-confirm");
 
+  // 画面の切り替えなので、CSS の scroll-behavior: smooth に関わらず即座に先頭へ移動する
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+
+  // 切り替え後の画面の先頭へフォーカスを移す
+  // （押したボタンが非表示になってフォーカスが行き場を失い、画面が切り替わったことも読み上げられないため）
+  const focusSection = (section) => {
+    if (!section.hasAttribute("tabindex")) {
+      section.tabIndex = -1;
+    }
+    section.focus({ preventScroll: true });
+  };
+
   const showInput = () => {
     form.classList.remove("is-confirm");
-    window.scrollTo(0, 0);
+    scrollToTop();
+    focusSection(inputSection);
   };
 
   const showConfirm = () => {
     form.classList.add("is-confirm");
-    window.scrollTo(0, 0);
+    scrollToTop();
+    focusSection(confirmSection);
   };
 
   // エラー要素にスクロールする関数
@@ -27,12 +41,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const elementTop = element.getBoundingClientRect().top + window.scrollY;
     const offset = 100; // ヘッダーなどの高さを考慮したオフセット
 
+    // 動きを減らす設定の利用者には、スムーススクロールを適用しない
+    const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     window.scrollTo({
       top: elementTop - offset,
-      behavior: "smooth",
+      behavior: isReducedMotion ? "instant" : "smooth",
     });
 
-    element.focus();
+    element.focus({ preventScroll: true });
   };
 
   // 確認ボタン：全項目をバリデーションし、エラーがなければ確認画面を表示

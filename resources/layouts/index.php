@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 use Baizy\Helpers\TemplateHelper;
 
 echo '<div id="container">';
+// キーボード利用者がヘッダーを飛ばして本文へ移動できるようにする（各テンプレートの <main id="main"> が移動先）
+echo '<a class="skip-link" href="#main">本文へスキップ</a>';
 baizy_template_part( 'resources/include/header/header_base' ); // header読み込み
 
 if ( is_front_page() && is_page() ) :

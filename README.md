@@ -232,12 +232,12 @@ baizy/
 | `baizy_img( $path )` | `string` | `resources/img/` 以下の画像の URL（エスケープ済み）を返す。ファイルがなければ空文字 | `my_functions.php` |
 | `baizy_img_wh( $path, $lazy = true )` | なし（出力） | 画像の `width` / `height` 属性を出力する。`$lazy` が `true` なら `loading="lazy"` も付ける。SVG にも対応 | `my_functions.php` |
 | `baizy_get_svg_dimensions( $svg_file_path )` | `array\|false` | SVG ファイル（絶対パス）の `width` / `height` を返す。属性がなければ `viewBox` から取得する | `my_functions.php` |
-| `baizy_custom_pagination()` | なし（出力） | メインクエリのページネーションを `<div id="js-pagination" class="pagination">` で出力する。前後リンクの文言は `prev` / `next` | `pagination.php` |
-| `baizy_display_prev_next_post_links()` | なし（出力） | 投稿詳細ページで、前後の記事へのリンク（`Prev` / `Next`）を出力する | `pagination.php` |
+| `baizy_custom_pagination()` | なし（出力） | メインクエリのページネーションを `<nav id="js-pagination" class="pagination" aria-label="ページネーション">` で出力する。前後リンクの文言は `prev` / `next` | `pagination.php` |
+| `baizy_display_prev_next_post_links()` | なし（出力） | 投稿詳細ページで、前後の記事へのリンク（`Prev` / `Next`）を `<nav class="post-nav" aria-label="前後の記事">` で出力する。リンクにはスクリーンリーダー向けに記事名を補う | `pagination.php` |
 | `baizy_create_breadcrumb()` | なし（出力） | Schema.org（BreadcrumbList）に対応したパンくずリストを出力する | `seo.php` |
 | `baizy_breadcrumb_items()` | `array` | パンくずの項目を `[ 'name' => 名前, 'url' => URL ]` の配列で返す。`url` が空の項目はリンクなしで表示する。独自のマークアップでパンくずを組みたいときに使う | `seo.php` |
 | `baizy_display_terms_of_post( $taxonomy, $post_id = null )` | `array` | 投稿に紐づくタームを配列で返す。`$post_id` を省略すると現在の投稿。`TaxonomyModel::get_terms_of_post()` のラッパー | `taxonomy_display.php` |
-| `baizy_custom_search_form( $args = array() )` | なし（出力） | 検索フォームを出力する。`$args` で `placeholder` / `button_text` / `form_class` を変更できる | `search.php` |
+| `baizy_custom_search_form( $args = array() )` | なし（出力） | 検索フォームを出力する。`$args` で `label`（入力欄の `aria-label`）/ `placeholder` / `button_text` / `form_class` を変更できる | `search.php` |
 
 ```php
 // タームの取得（各要素のキー: name, name_escaped, slug, slug_escaped, term_id, taxonomy, link, link_escaped）
@@ -260,7 +260,7 @@ baizy_custom_search_form(
 | ショートコード | 処理する関数 | 内容 | 定義場所 |
 |--------------|------------|------|---------|
 | `[external_url key="instagram"]` | `baizy_external_url_shortcode()` | `resources/settings/links.json` に登録した URL を返す。キーが未指定・未登録のときは空文字（`WP_DEBUG` 有効時は HTML コメントでエラーを出す） | `global_links.php` |
-| `[custom_search placeholder="" button_text="" form_class=""]` | `baizy_custom_search_shortcode()` | 検索フォームを出力する | `search.php` |
+| `[custom_search label="" placeholder="" button_text="" form_class=""]` | `baizy_custom_search_shortcode()` | 検索フォームを出力する | `search.php` |
 
 #### フックで自動実行される関数
 

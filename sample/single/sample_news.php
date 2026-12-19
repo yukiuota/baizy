@@ -7,8 +7,9 @@ if ( !defined( 'ABSPATH' ) ) exit;
 $custom_text = $args['custom_text'] ?? '';
 ?>
 
+<main id="main">
 <?php while ( have_posts() ) : the_post(); ?>
-<main id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
     <?php if ( $custom_text ) : ?>
     <div class="custom-text">
@@ -22,5 +23,6 @@ $custom_text = $args['custom_text'] ?? '';
     }
     ?>
 
-</main>
+</article>
 <?php endwhile; ?>
+</main>

@@ -7,6 +7,7 @@ $news = $args['news'] ?? array();
 $hero = $args['hero'] ?? array();
 ?>
 
+<main id="main">
 <!-- トップページのHTMLをここに記述 -->
 
 <?php if ( ! empty( $hero['title'] ) ) : ?>
@@ -24,3 +25,4 @@ wp_reset_postdata(); ?>
 <?php else : ?>
 <p>ニュースはありません。</p>
 <?php endif; ?>
+</main>

@@ -13,6 +13,17 @@
   display: block;
 }
 
+/* 選択肢をまとめる fieldset のブラウザ既定の枠線を消す */
+.c-form fieldset.c-form__item {
+  border: 0;
+}
+
+/* 画面の切り替え時に form.js がフォーカスを移す領域。操作対象ではないのでフォーカス枠は出さない */
+.c-form:focus,
+.c-form-confirm:focus {
+  outline: none;
+}
+
 /* デフォルトの応答メッセージを非表示（送信成功時はサンクスページへ遷移するため） */
 .wpcf7-response-output {
   display: none;

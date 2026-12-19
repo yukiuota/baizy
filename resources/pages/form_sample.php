@@ -1,71 +1,79 @@
 <div class="c-form js-cf7-input">
     <div class="c-form__item">
-        氏名<br>
-        [text* your-name autocomplete:name]
+        <label>氏名<br>
+            [text* your-name autocomplete:name]
+        </label>
     </div>
     <br><br>
 
     <div class="c-form__item">
-        メールアドレス<br>
-        [email* your-email autocomplete:email]
+        <label>メールアドレス<br>
+            [email* your-email autocomplete:email]
+        </label>
     </div>
     <br><br>
 
     <div class="c-form__item">
-        URL<br>
-        [url* url]
+        <label>URL<br>
+            [url* url]
+        </label>
     </div>
     <br><br>
 
     <div class="c-form__item">
-        電話番号<br>
-        [tel* tel]
+        <label>電話番号<br>
+            [tel* tel]
+        </label>
     </div>
     <br><br>
 
     <div class="c-form__item">
-        数値<br>
-        [number* number]
+        <label>数値<br>
+            [number* number]
+        </label>
     </div>
     <br><br>
 
     <div class="c-form__item">
-        日付<br>
-        [date* date]
+        <label>日付<br>
+            [date* date]
+        </label>
     </div>
     <br><br>
 
     <div class="c-form__item">
-        テキストエリア<br>
-        [textarea* your-message]
+        <label>テキストエリア<br>
+            [textarea* your-message]
+        </label>
     </div>
     <br><br>
 
     <div class="c-form__item">
-        ドロップダウンメニュー<br>
-        [select* select "選択肢 1" "選択肢 2" "選択肢 3"]
+        <label>ドロップダウンメニュー<br>
+            [select* select "選択肢 1" "選択肢 2" "選択肢 3"]
+        </label>
     </div>
     <br><br>
 
-    <div class="c-form__item">
-        チェックボックス<br>
-        [checkbox checkbox "選択肢 1" "選択肢 2" "選択肢 3"]
-    </div>
+    <fieldset class="c-form__item">
+        <legend>チェックボックス</legend>
+        [checkbox checkbox use_label_element "選択肢 1" "選択肢 2" "選択肢 3"]
+    </fieldset>
     <br><br>
 
-    <div class="c-form__item">
-        ラジオボタン<br>
+    <fieldset class="c-form__item">
+        <legend>ラジオボタン</legend>
         [radio radio use_label_element "選択肢 1" "選択肢 2" "選択肢 3"]
-    </div>
+    </fieldset>
     <br><br>
-    <input type="button" class="c-form-confirm_button js-cf7-confirm-button" value="内容を確認する">
+    <button type="button" class="c-form-confirm_button js-cf7-confirm-button">内容を確認する</button>
 </div>
 
 
 <br><br><br>
 
 <!-- 確認画面（入力値は CF7 の反映機能 [reflection] で自動表示される） -->
-<div class="form c-form-confirm js-cf7-confirm">
+<div class="form c-form-confirm js-cf7-confirm" role="group" aria-label="入力内容の確認">
 
     <div class="c-form__item">
         氏名<br>
@@ -127,7 +135,7 @@
     </div>
     <br><br>
 
-    <input type="button" class="back_button js-cf7-back-button" value="修正する">
+    <button type="button" class="back_button js-cf7-back-button">修正する</button>
     <br>
     [submit "送信"]
 </div>

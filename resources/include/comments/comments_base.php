@@ -12,7 +12,7 @@
             'cookies' => ''
         ),
         'title_reply'          => 'コメントを書く',
-        'comment_field'        => '<p class="comment-form-comment"><textarea id="comment" name="comment" cols="45" rows="8" required></textarea></p>',
+        'comment_field'        => '<p class="comment-form-comment"><label for="comment">コメント</label><textarea id="comment" name="comment" cols="45" rows="8" required></textarea></p>',
         'comment_notes_before' => '',
         'comment_notes_after'  => '',
         'label_submit'         => '送信する'

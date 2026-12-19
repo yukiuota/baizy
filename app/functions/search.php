@@ -9,12 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * カスタム検索フォームを表示する
  *
- * @param array $args 検索フォームの設定オプション（placeholder / button_text / form_class）
+ * @param array $args 検索フォームの設定オプション（label / placeholder / button_text / form_class）
  */
 function baizy_custom_search_form( array $args = array() ): void {
 	$settings = wp_parse_args(
 		$args,
 		array(
+			// placeholder は入力を始めると消えるため、入力欄の名前は label（aria-label）で別に持たせる
+			'label'       => 'サイト内検索',
 			'placeholder' => 'キーワードを入力',
 			'button_text' => '検索',
 			'form_class'  => 'custom-search-form',
@@ -22,7 +24,7 @@ function baizy_custom_search_form( array $args = array() ): void {
 	);
 	?>
 <form role="search" method="get" class="<?php echo esc_attr( $settings['form_class'] ); ?>" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-	<input type="search" class="search-field" placeholder="<?php echo esc_attr( $settings['placeholder'] ); ?>" value="<?php echo esc_attr( get_search_query( false ) ); ?>" name="s">
+	<input type="search" class="search-field" aria-label="<?php echo esc_attr( $settings['label'] ); ?>" placeholder="<?php echo esc_attr( $settings['placeholder'] ); ?>" value="<?php echo esc_attr( get_search_query( false ) ); ?>" name="s">
 	<button type="submit" class="search-submit"><?php echo esc_html( $settings['button_text'] ); ?></button>
 </form>
 	<?php
@@ -33,6 +35,7 @@ add_shortcode( 'custom_search', 'baizy_custom_search_shortcode' );
 function baizy_custom_search_shortcode( $atts ): string {
 	$atts = shortcode_atts(
 		array(
+			'label'       => 'サイト内検索',
 			'placeholder' => 'サイト内を検索',
 			'button_text' => '検索',
 			'form_class'  => 'shortcode-search-form',

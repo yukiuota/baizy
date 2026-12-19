@@ -1,5 +1,17 @@
 <?php if ( !defined( 'ABSPATH' ) ) exit; ?>
 
+<main id="main">
+<h1>
+    <?php
+    // 検索結果もこのテンプレートで表示するため、見出しを出し分ける
+    if ( is_search() ) {
+        echo esc_html( sprintf( '「%s」の検索結果', get_search_query( false ) ) );
+    } else {
+        the_archive_title();
+    }
+    ?>
+</h1>
+
 <?php if (have_posts()) : ?>
 <ul>
     <?php while (have_posts()) : the_post(); ?>
@@ -24,3 +36,4 @@ baizy_custom_search_form([
 ?>
 
 <?php baizy_custom_pagination(); ?>
+</main>

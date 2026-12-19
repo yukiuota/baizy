@@ -1,7 +1,7 @@
 <?php if ( !defined( 'ABSPATH' ) ) exit; ?>
 
 <!-- contents -->
-<main class="page">
+<main id="main" class="page">
     <!-- 404 -->
     <section class="not-page">
         <div class="inner">

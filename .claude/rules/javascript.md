@@ -38,6 +38,8 @@ function headerMenu() {
 
 - JS から取得する要素は `js-` プレフィックスの id / class で指定する（スタイル用のクラスに依存しない）
 - 状態はクラスの付け外し（`is-open` / `is-opened` / `active` など）で表し、見た目の変化やアニメーションは CSS 側で行う
+- 開閉・選択の状態はクラスと合わせて `aria-expanded` / `aria-selected` も更新し、スクリーンリーダーに伝える
+- JS でアニメーションやスムーススクロールを行うときは、`prefers-reduced-motion: reduce` の利用者には適用しない
 - 高さを auto にするアニメーションなど、CSS だけで実現できない場合に限り Web Animations API（`element.animate()`）を使う
 - スクロール連動の表示は `IntersectionObserver` を使う。`scroll` イベントで位置を監視しない
 - ユーザーの入力や取得したデータを `innerHTML` で挿入しない（`textContent` を使う）

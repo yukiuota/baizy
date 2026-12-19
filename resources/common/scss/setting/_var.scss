@@ -27,6 +27,9 @@
   --main-inner-width: #{var.rm(1030)};
   --main-inner-padding: 0 #{var.rm(15)};
 
+  // ページ内リンクのスクロール位置のずらし幅（ヘッダーを固定表示にする場合は、その高さを指定する）
+  --scroll-offset: 0rem;
+
   // アニメーション設定
   --anime-speed: 750ms;
   --anime-delay: 600ms;

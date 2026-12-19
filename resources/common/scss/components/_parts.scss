@@ -8,6 +8,32 @@ body:has(#js-menu.is-open) {
   overflow: hidden;
 }
 
+// 見た目には出さず、スクリーンリーダーにだけ読ませるテキスト（WordPress 本体やプラグインもこのクラス名で出力する）
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// 本文へのスキップリンク（Tab キーでフォーカスしたときだけ画面に出す）
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: var.rm(10) var.rm(15);
+  background-color: #fff;
+  translate: 0 -100%;
+
+  &:focus {
+    translate: 0 0;
+  }
+}
+
 .sp {
   display: none;
 }

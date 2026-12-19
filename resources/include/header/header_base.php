@@ -7,7 +7,7 @@
 
         <!-- header-btn -->
         <div class="header-btn">
-            <button id="js-menu-trigger" class="menu" aria-label="メニュー">
+            <button type="button" id="js-menu-trigger" class="menu" aria-label="メニュー" aria-expanded="false" aria-controls="js-menu">
                 <span></span>
                 <span></span>
                 <span></span>

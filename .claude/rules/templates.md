@@ -77,6 +77,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 - クラス名は BEM 風の命名にする（`block__element`、状態は `is-open` / `is-opened`）。例: `.news-list__item`, `.hero__title`
 - JS から触る要素は `js-` プレフィックスの id / class を付け、スタイル用クラスと分ける（例: `#js-menu-trigger`）
 - 見出しレベルや `<main>` / `<header>` / `<nav>` などのランドマーク要素を正しく使う。ボタンには `aria-label` などで目的を示す
+- ページのテンプレートは本文を `<main id="main">` で囲む（スキップリンク `#main` の移動先。1ページに1つ）。ページの見出しは `<h1>` で出す
+- 入力欄には `<label>`（見た目に出さない場合は `aria-label`）を付ける。`placeholder` をラベル代わりにしない
+- 見た目に出さずスクリーンリーダーにだけ読ませるテキストは `.screen-reader-text` で囲む
 - 外部リンクの URL は `resources/settings/links.json` に登録し、`ExternalLinksManager::get_url()` か `[external_url key="..."]` で呼び出す。テンプレートに直書きしない
 
 ## インデント

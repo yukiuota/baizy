@@ -81,6 +81,24 @@
   overflow-x: clip;
 }
 
+/* scroll */
+/* -------------------------------------------------- */
+// ページ内リンクのスムーススクロールはブラウザに任せる（JS で実装すると :target やフォーカス移動が働かないため）
+:where(html) {
+  // 固定ヘッダーに隠れないよう、スクロール先の位置を --scroll-offset の分だけ下げる
+  scroll-padding-top: var(--scroll-offset);
+}
+
+// html に無条件で指定すると不要な場面でもスクロールで待たされるため、次の条件をすべて満たすときだけ適用する
+// - 動きを減らす設定がされていない
+// - ページの読み込みが終わっている（.is-loaded の付与は script.js。#付きの URL で開いたときは即座に目的の位置を表示する）
+// - キーボード操作中でない（Tab キーでのフォーカス移動にスクロールが追いつかなくなるのを防ぐ）
+@media (prefers-reduced-motion: no-preference) {
+  :where(html.is-loaded:not(:has(:focus-visible))) {
+    scroll-behavior: smooth;
+  }
+}
+
 /* link */
 /* -------------------------------------------------- */
 :where(a) {

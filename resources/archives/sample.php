@@ -4,6 +4,8 @@
 $terms = baizy_display_terms_of_post( 'sample-category', (int) get_the_ID() );
 ?>
 
+<main id="main">
+<h1><?php the_archive_title(); ?></h1>
 
 <p>ターム一覧表示サンプル</p>
 <?php if (!empty($terms)): ?>
@@ -56,3 +58,4 @@ $now_terms = baizy_display_terms_of_post( 'sample-category' );
 <?php endif; ?>
 
 <?php baizy_custom_pagination(); ?>
+</main>

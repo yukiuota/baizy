@@ -53,11 +53,19 @@
   transition: grid-template-rows 0.4s;
   grid-template-rows: 0fr;
 
+  // 閉じている間は visibility: hidden にして、中のリンクなどに Tab キーでフォーカスが入らないようにする
+  // （閉じるときはアニメーションが終わってから隠れるよう transition を付ける）
   &>* {
     overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0.4s;
   }
 
   &.js-active {
     grid-template-rows: 1fr;
+
+    &>* {
+      visibility: visible;
+    }
   }
 }
