@@ -1,0 +1,42 @@
+@use "../scss_var" as var;
+
+/*　WordPress が本文などに付けるクラス
+----------------------------------------------- */
+.alignright {
+  float: right;
+}
+
+.alignleft {
+  float: left;
+}
+
+.aligncenter {
+  display: block;
+  margin-inline: auto;
+}
+
+.wp-caption {
+  max-width: 100%;
+}
+
+.wp-caption-text {
+  font-size: var.rm(14);
+  font-style: italic;
+  color: #666;
+}
+
+.gallery-caption {
+  font-size: var.rm(14);
+  color: #666;
+}
+
+// 先頭に固定表示した投稿（必要に応じてカスタマイズ）
+.sticky {
+  padding-left: var.rm(16);
+  border-left: 3px solid #0073aa;
+}
+
+// 段落の中で左右に寄せた画像が、次の段落に回り込まないようにする
+.post-content p:has(img) {
+  overflow: hidden;
+}

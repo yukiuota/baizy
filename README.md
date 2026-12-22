@@ -11,7 +11,7 @@
 - WordPress 6.6 以上（`theme.json` の `version: 3` が 6.6 以上で必要）
 - PHP 8.0 以上（`composer.json` に準拠）
 - Node.js 22.12.0 以上（`package.json` の `engines` に準拠）
-- pnpm 10.0 以上（パッケージマネージャー）
+- pnpm 10.16 以上（パッケージマネージャー。公開から3日以内のバージョンを取り込まない設定 `minimumReleaseAge` を [`pnpm-workspace.yaml`](pnpm-workspace.yaml) に書いており、10.16 未満では効かない）
 
 ## セットアップ
 
@@ -195,7 +195,7 @@ baizy/
 ├── vendor/             Composer オートロード
 ├── phpcs.xml           PHP CodeSniffer 設定（WordPress 規約）
 ├── functions.php       エントリポイント（require のみ）
-├── style.css           テーマ情報（ヘッダー必須）
+├── style.css           テーマ情報（ヘッダー必須。サイトには読み込まれないため、スタイルは書かない）
 └── theme.json          テーマ設定
 ```
 
@@ -281,13 +281,17 @@ baizy_custom_search_form(
 | `baizy_single_noindex( $robots )` | `wp_robots` | 404 / カテゴリー / タグページに `noindex, nofollow` を付ける | `seo.php` |
 | `baizy_feed_request( $vars )` | `request` | 投稿タイプ指定のない RSS フィードの対象を `news` にする | `seo.php` |
 | `baizy_output_custom_post_meta_description()` | `wp_head` | カスタム投稿のアーカイブページに、`register_post_type` の `description` をメタディスクリプションとして出力する | `seo.php` |
-| `baizy_comment_redirect( $location )` | `comment_post_redirect` | コメント投稿後のリダイレクト先に `comment_posted=1` を付ける（完了メッセージの表示用） | `comment.php` |
+| `baizy_remove_comment_support()` | `init` | すべての投稿タイプからコメントとトラックバックのサポートを外す。コメント・ピンバックの受付も `comments_open` / `pings_open` フィルターで止めている（再開する手順は `comment.php` のコメントを参照） | `comment.php` |
+| `baizy_remove_comment_admin_bar( $wp_admin_bar )` | `admin_bar_menu` | 管理バーのコメントアイコンを消す | `comment.php` |
+| `baizy_block_comment_feed()` | `template_redirect` | コメントのフィード（`/comments/feed/` や記事ごとのフィード）を 404 にする | `comment.php` |
+| `baizy_disable_comment_endpoints( $endpoints )` | `rest_endpoints` | 未ログインのとき、REST API のコメント（`/wp/v2/comments`）を無効にする。編集画面の「メモ」が使うため、ログイン中は残す | `comment.php` |
+| `baizy_comment_redirect( $location )` | `comment_post_redirect` | コメント投稿後のリダイレクト先に `comment_posted=1` を付ける（完了メッセージの表示用。受付を再開したときに使う） | `comment.php` |
 | `baizy_enqueue_dashicons()` | `admin_enqueue_scripts` | 管理画面で Dashicons を読み込む | `admin.php` |
 | `baizy_remove_menus()` | `admin_menu` | ダッシュボードの不要なウィジェット（クイックドラフト・WordPress ニュース・アクティビティ）と「コメント」メニューを非表示にする | `admin.php` |
 | `baizy_add_custom_taxonomies_term_filter()` | `restrict_manage_posts` | 投稿一覧画面に、タクソノミーで絞り込むセレクトボックスを追加する | `admin.php` |
 | `baizy_filter_posts_by_custom_taxonomy( $query )` | `pre_get_posts` | 上のセレクトボックスで選んだタームで投稿一覧を絞り込む | `admin.php` |
-| `baizy_enqueue_cf7_assets()` | `wp_enqueue_scripts` | Contact Form 7 の CSS / JS を、フォームのショートコードがあるページでだけ読み込む | `plugins.php` |
-| `baizy_enqueue_custom_assets_for_specific_page()` | `wp_enqueue_scripts` | フォームのあるページで `app/plugins/p_cf7/` の CSS / JS を読み込み、サンクスページの URL（`/thanks/`）を JS に渡す | `plugins.php` |
+| `baizy_enqueue_cf7_assets_for_content()` | `wp_enqueue_scripts` | 本文に Contact Form 7 のショートコードがあるページで、`baizy_enqueue_cf7_assets()` を実行する | `plugins.php` |
+| `baizy_enqueue_cf7_assets_on_render( $output, $tag )` | `do_shortcode_tag` | テンプレートの `do_shortcode()` や同期パターンで置いたフォームが描画されたときに、`baizy_enqueue_cf7_assets()` を実行する | `plugins.php` |
 | `baizy_cf7_add_required_rules( $schema, $contact_form )` | `wpcf7_swv_create_schema` | Contact Form 7 の必須エラーを「氏名を入力してください。」のような項目ごとの文言にする。項目名は `baizy_cf7_field_labels()` に登録したものを使い、未登録の項目はフォームの「メッセージ」設定の共通文言になる | `plugins.php` |
 | `baizy_wpcf7_autop_return_false()` | `wpcf7_autop_or_not` | Contact Form 7 が自動で挿入する `<p>` / `<br>` を無効にする | `plugins.php` |
 | `baizy_acf_json_save_point( $_path )` | `acf/settings/save_json` | ACF の JSON 保存先を `data/field-groups/` にする | `acf_json_export.php` |
@@ -303,6 +307,7 @@ baizy_custom_search_form(
 
 | 関数 | 戻り値 | 内容 | 定義場所 |
 |------|--------|------|---------|
+| `baizy_enqueue_cf7_assets()` | なし | Contact Form 7 本体と `app/plugins/p_cf7/` の CSS / JS を読み込み、サンクスページの URL（`/thanks/`）を JS に渡す | `plugins.php` |
 | `baizy_cf7_field_labels()` | `array` | 必須エラーに表示する項目名を `フォームタグの name => 項目名` で返す。フォームの項目を変えたらここも更新する | `plugins.php` |
 | `baizy_get_admin_filter_taxonomies( $post_type )` | `WP_Taxonomy[]` | 投稿一覧の絞り込み対象にするタクソノミーを返す（`category` / `post_tag` と、管理画面に表示しないものは除外） | `admin.php` |
 | `baizy_scf_setting_to_array( $settings_post )` | `array` | SCF の設定（`smart-custom-fields` の投稿）を、JSON に書き出す配列に変換する | `acf_json_export.php` |
@@ -350,11 +355,15 @@ add_filter( 'baizy_part__resources/include/header/header_base', function ( $html
 
 | ページ種別 | 読み込まれるファイル（上から優先） |
 |-----------|-----------------------------------|
+| トップページ | `resources/pages/top.php`（「ホームページの表示」が最新の投稿・固定ページのどちらでも。固定ページの場合は、その本文も表示する） |
 | 固定ページ | `resources/pages/{親スラッグ-子スラッグ}.php` → `resources/pages/{スラッグ}.php` → `resources/pages/page-base.php` |
 | 投稿詳細 | `resources/single/{投稿タイプ}.php` → `resources/single/single-base.php` |
 | アーカイブ | `resources/archives/{投稿タイプ}.php` → `resources/archives/archive-base.php` |
+| 投稿ページ（「ホームページの表示」で設定した投稿の一覧） | `resources/archives/post.php` → `resources/archives/archive-base.php` |
 | 検索結果 | `resources/pages/search.php` → `resources/archives/archive-base.php` |
 | 404 | `resources/pages/not-page.php` |
+
+`the_content()` を出すテンプレートでは、本文を `.post-content` で囲みます（`post_class( 'post-content' )` など）。見出しの大きさや左右に寄せた画像のスタイルは、このクラスに当てています（[resources/common/scss/components/_post.scss](resources/common/scss/components/_post.scss)）。
 
 データ取得が必要なページは、役割を3つに分けて実装します。
 

@@ -2,7 +2,7 @@
 <!-- header -->
 <header class="header">
     <div class="header__inner">
-        <?php $tag = (is_home() || is_front_page()) ? 'h1' : 'p'; ?>
+        <?php $tag = is_front_page() ? 'h1' : 'p'; // 「投稿ページ」（is_home）は一覧の見出しが h1 になるため含めない ?>
         <<?php echo esc_attr( $tag ); ?> class="header__logo"><a href="<?php echo esc_url( home_url() ); ?>"></a></<?php echo esc_attr( $tag ); ?>>
 
         <!-- header-btn -->

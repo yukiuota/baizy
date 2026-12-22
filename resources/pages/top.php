@@ -10,8 +10,18 @@ $hero = $args['hero'] ?? array();
 <main id="main">
 <!-- トップページのHTMLをここに記述 -->
 
+<?php // ヘッダーのロゴが h1 になるため、ここは h2 にして h1 の重複を避ける ?>
 <?php if ( ! empty( $hero['title'] ) ) : ?>
-<h1 class="hero__title"><?php echo esc_html( $hero['title'] ); ?></h1>
+<h2 class="hero__title"><?php echo esc_html( $hero['title'] ); ?></h2>
+<?php endif; ?>
+
+<?php // 固定ページをトップページにしている場合は、エディターで入力した本文も表示する ?>
+<?php if ( is_page() ) : ?>
+<div class="post-content">
+<?php while ( have_posts() ) : the_post(); ?>
+<?php the_content(); ?>
+<?php endwhile; ?>
+</div>
 <?php endif; ?>
 
 <?php if ( $news ) : ?>

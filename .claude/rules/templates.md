@@ -26,9 +26,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 | 種別 | 読み込まれるファイル（上から優先） |
 |------|-----------------------------------|
+| トップページ | `resources/pages/top.php`（最新の投稿・固定ページのどちらでも） |
 | 固定ページ | `resources/pages/{親-子}.php` → `resources/pages/{slug}.php` → `page-base.php` |
 | 投稿詳細 | `resources/single/{post_type}.php` → `single-base.php` |
 | アーカイブ | `resources/archives/{post_type}.php` → `archive-base.php` |
+| 投稿ページ（投稿の一覧） | `resources/archives/post.php` → `archive-base.php` |
 | 検索 | `resources/pages/search.php` → `archives/archive-base.php` |
 | 404 | `resources/pages/not-page.php` |
 
@@ -78,6 +80,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 - JS から触る要素は `js-` プレフィックスの id / class を付け、スタイル用クラスと分ける（例: `#js-menu-trigger`）
 - 見出しレベルや `<main>` / `<header>` / `<nav>` などのランドマーク要素を正しく使う。ボタンには `aria-label` などで目的を示す
 - ページのテンプレートは本文を `<main id="main">` で囲む（スキップリンク `#main` の移動先。1ページに1つ）。ページの見出しは `<h1>` で出す
+- `the_content()` は `.post-content` で囲む（例: `<article <?php post_class( 'post-content' ); ?>>`）。本文の見出しや左右に寄せた画像のスタイルは、このクラスに当てている
 - 入力欄には `<label>`（見た目に出さない場合は `aria-label`）を付ける。`placeholder` をラベル代わりにしない
 - 見た目に出さずスクリーンリーダーにだけ読ませるテキストは `.screen-reader-text` で囲む
 - 外部リンクの URL は `resources/settings/links.json` に登録し、`ExternalLinksManager::get_url()` か `[external_url key="..."]` で呼び出す。テンプレートに直書きしない

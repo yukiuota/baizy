@@ -2,7 +2,14 @@
 
 /*　投稿
 ----------------------------------------------- */
-.post,
+// .post-content は本文を出すテンプレートが付ける。
+// WordPress が付ける .post は投稿タイプ名のクラスで、ニュースや固定ページには付かないため使わない
+.post-content {
+  // 左右に寄せた画像（float）が本文の外にはみ出し、後ろの要素に重なるのを防ぐ
+  display: flow-root;
+}
+
+.post-content,
 .interface-interface-skeleton__body {
   h1 {
     font-size: var.rm(26);
@@ -41,7 +48,7 @@
 
 @include var.sp {
 
-  .post,
+  .post-content,
   .interface-interface-skeleton__body {
     h1 {
       font-size: var.rm(24);

@@ -6,7 +6,7 @@ $now_terms = baizy_display_terms_of_post( 'sample-category' );
 
 <main id="main">
     <?php while ( have_posts() ) : the_post(); ?>
-    <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+    <article id="post-<?php the_ID(); ?>" <?php post_class( 'post-content' ); ?>>
 
         <p>記事に属するターム一覧表示</p>
         <?php

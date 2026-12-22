@@ -7,58 +7,71 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Contact Form7
 
-// Contact Form7 の JS と CSS を全ページで読み込むのを無効化
+// Contact Form7 の JS と CSS を全ページで読み込むのを無効化（フォームのあるページでだけ、下の処理で読み込む）
 add_filter( 'wpcf7_load_js', '__return_false' );
 add_filter( 'wpcf7_load_css', '__return_false' );
 
-// ショートコードがあるページだけ自動判定して Contact Form7 の JS と CSS を読み込む
-function baizy_enqueue_cf7_assets() {
+// フォームに必要な CSS・JS（Contact Form7 本体と、テーマでカスタマイズした分）を読み込む
+function baizy_enqueue_cf7_assets(): void {
+	// フォームが複数あるページでは何度も呼ばれるため、JS に渡す設定が重複しないよう1回だけ実行する
+	if ( wp_script_is( 'custom-page-script' ) ) {
+		return;
+	}
+
+	if ( function_exists( 'wpcf7_enqueue_scripts' ) ) {
+		wpcf7_enqueue_scripts();
+	}
+	if ( function_exists( 'wpcf7_enqueue_styles' ) ) {
+		wpcf7_enqueue_styles();
+	}
+
+	// 更新時にブラウザのキャッシュが残らないよう、バージョンにはファイルの更新時刻を使う
+	$css_path = BAIZY_THEME_PATH . '/app/plugins/p_cf7/style.css';
+	$js_path  = BAIZY_THEME_PATH . '/app/plugins/p_cf7/form.js';
+
+	// CSSファイルの読み込み
+	wp_enqueue_style( 'custom-page-style', BAIZY_THEME_URI . '/app/plugins/p_cf7/style.css', array(), file_exists( $css_path ) ? filemtime( $css_path ) : false );
+
+	// JavaScriptファイルの読み込み（jQuery非依存・defer付与）
+	wp_enqueue_script(
+		'custom-page-script',
+		BAIZY_THEME_URI . '/app/plugins/p_cf7/form.js',
+		array(),
+		file_exists( $js_path ) ? filemtime( $js_path ) : false,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
+	// JavaScriptにサンクスページのURLを渡す
+	wp_localize_script(
+		'custom-page-script',
+		'cf7CustomSettings',
+		array(
+			'thanksPageUrl' => esc_url( home_url( '/thanks/' ) ),
+		)
+	);
+}
+
+// 本文にショートコードがあるページでは、CSS を <head> で読み込めるよう描画の前に読み込んでおく
+function baizy_enqueue_cf7_assets_for_content(): void {
 	global $post;
 	if ( $post instanceof WP_Post && has_shortcode( $post->post_content, 'contact-form-7' ) ) {
-		if ( function_exists( 'wpcf7_enqueue_scripts' ) ) {
-			wpcf7_enqueue_scripts();
-		}
-		if ( function_exists( 'wpcf7_enqueue_styles' ) ) {
-			wpcf7_enqueue_styles();
-		}
+		baizy_enqueue_cf7_assets();
 	}
 }
-add_action( 'wp_enqueue_scripts', 'baizy_enqueue_cf7_assets' );
+add_action( 'wp_enqueue_scripts', 'baizy_enqueue_cf7_assets_for_content' );
 
-// Contact Form7のカスタマイズするCSS・JSの読み込み
-function baizy_enqueue_custom_assets_for_specific_page() {
-	global $post;
-	if ( $post instanceof WP_Post && has_shortcode( $post->post_content, 'contact-form-7' ) ) {
-		// 更新時にブラウザのキャッシュが残らないよう、バージョンにはファイルの更新時刻を使う
-		$css_path = BAIZY_THEME_PATH . '/app/plugins/p_cf7/style.css';
-		$js_path  = BAIZY_THEME_PATH . '/app/plugins/p_cf7/form.js';
-
-		// CSSファイルの読み込み
-		wp_enqueue_style( 'custom-page-style', BAIZY_THEME_URI . '/app/plugins/p_cf7/style.css', array(), file_exists( $css_path ) ? filemtime( $css_path ) : false );
-
-		// JavaScriptファイルの読み込み（jQuery非依存・defer付与）
-		wp_enqueue_script(
-			'custom-page-script',
-			BAIZY_THEME_URI . '/app/plugins/p_cf7/form.js',
-			array(),
-			file_exists( $js_path ) ? filemtime( $js_path ) : false,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
-
-		// JavaScriptにサンクスページのURLを渡す
-		wp_localize_script(
-			'custom-page-script',
-			'cf7CustomSettings',
-			array(
-				'thanksPageUrl' => esc_url( home_url( '/thanks/' ) ),
-			)
-		);
+// テンプレートの do_shortcode() や同期パターンで置いたフォームは本文を調べても分からないため、フォームが描画されたときにも読み込む
+function baizy_enqueue_cf7_assets_on_render( $output, $tag ) {
+	// wp_enqueue_scripts より前（SEO プラグインが本文を先に処理する場合など）は、CF7 の JS が未登録で設定を渡せないため何もしない
+	if ( 'contact-form-7' === $tag && did_action( 'wp_enqueue_scripts' ) ) {
+		baizy_enqueue_cf7_assets();
 	}
+	return $output;
 }
-add_action( 'wp_enqueue_scripts', 'baizy_enqueue_custom_assets_for_specific_page' );
+add_filter( 'do_shortcode_tag', 'baizy_enqueue_cf7_assets_on_render', 10, 2 );
 
 
 

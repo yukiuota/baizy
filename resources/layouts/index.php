@@ -10,12 +10,15 @@ echo '<div id="container">';
 echo '<a class="skip-link" href="#main">本文へスキップ</a>';
 baizy_template_part( 'resources/include/header/header_base' ); // header読み込み
 
-if ( is_front_page() && is_page() ) :
-    // 固定ページがトップページに設定されている場合
-    baizy_template_part( 'resources/pages/page-base' );
-elseif ( is_home() || is_front_page() ) :
-    // ホームページ・フロントページ（データは TopController が組み立てる）
+if ( is_front_page() ) :
+    // トップページ（「ホームページの表示」が最新の投稿・固定ページのどちらでも。データは TopController が組み立てる）
     baizy_template_part( 'resources/pages/top', \Baizy\Controllers\TopController::data() );
+elseif ( is_home() ) :
+    // 「投稿ページ」に設定した固定ページ（投稿の一覧）。上の is_front_page() より先に判定すると、トップページまでここに入る
+    TemplateHelper::first_part(
+        array( 'resources/archives/post' ),
+        'resources/archives/archive-base'
+    );
 elseif ( is_single() ) :
     // 単一投稿ページ（resources/single/{post_type}.php → single-base.php）
     TemplateHelper::first_part(

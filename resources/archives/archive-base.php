@@ -3,9 +3,12 @@
 <main id="main">
 <h1>
     <?php
-    // 検索結果もこのテンプレートで表示するため、見出しを出し分ける
+    // 検索結果と「投稿ページ」もこのテンプレートで表示するため、見出しを出し分ける
     if ( is_search() ) {
         echo esc_html( sprintf( '「%s」の検索結果', get_search_query( false ) ) );
+    } elseif ( is_home() ) {
+        // the_archive_title() では「アーカイブ」になってしまうため、設定した固定ページのタイトルを出す
+        echo esc_html( single_post_title( '', false ) );
     } else {
         the_archive_title();
     }
