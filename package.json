@@ -36,6 +36,6 @@
   "devDependencies": {
     "chrome-devtools-mcp": "~1.17.0",
     "puppeteer": "^26.3.0",
-    "sass": "^2.1.0"
+    "sass": "^2.2.0"
   }
 }
